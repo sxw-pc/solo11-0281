@@ -1,0 +1,5 @@
+[
+ {"event_id":"s1","op":"open","id":"mapping-a","block":"block-a","tenant":"tenant-a","inside_ip":"10.0.0.7","inside_port":5000,"outside_ip":"203.0.113.10","outside_port":40000,"dest_ip":"198.51.100.9","dest_port":443,"protocol":"tcp","at":3,"expires":80},
+ {"event_id":"s2","op":"flow","id":"flow-a","mapping":"mapping-a","at":10,"bytes":1024},
+ {"event_id":"s3","op":"renew","mapping":"mapping-a","at":11,"max_idle":10,"expires":120}
+]

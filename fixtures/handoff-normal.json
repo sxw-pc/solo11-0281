@@ -1,0 +1,6 @@
+[
+ {"event_id":"h1","op":"plan","id":"plan-a","ip":"203.0.113.10","old_gateway":"edge-a","new_gateway":"edge-b","generation":1,"at":20},
+ {"event_id":"h2","op":"fence","id":"fence-a","plan":"plan-a","gateway":"edge-a","receipt":"edge-a-fence-20","at":21},
+ {"event_id":"h3","op":"receipt","id":"ready-b","plan":"plan-a","kind":"target_ready","gateway":"edge-b","at":22},
+ {"event_id":"h4","op":"promote","plan":"plan-a","at":23}
+]

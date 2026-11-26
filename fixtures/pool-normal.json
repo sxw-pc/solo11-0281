@@ -1,0 +1,5 @@
+[
+ {"event_id":"p1","op":"gateway","ip":"203.0.113.10","gateway":"edge-a","generation":1},
+ {"event_id":"p2","op":"guarantee","id":"guarantee-a","tenant":"tenant-a","ip":"203.0.113.10","ports":2,"at":1},
+ {"event_id":"p3","op":"block","id":"block-a","ip":"203.0.113.10","tenant":"tenant-a","generation":1,"first":40000,"last":40001,"at":2,"expires":200}
+]

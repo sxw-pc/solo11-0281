@@ -1,0 +1,8 @@
+[
+ {"subsystem":"session","payload":{"event_id":"x1","op":"state","id":"fin-a","mapping":"mapping-a","generation":1,"kind":"FIN","sequence":1,"at":30}},
+ {"subsystem":"session","payload":{"event_id":"x2","op":"finish","mapping":"mapping-a","at":35,"wait":5}},
+ {"subsystem":"pool","payload":{"event_id":"x3","op":"release","block":"block-a"}},
+ {"subsystem":"pool","payload":{"event_id":"x4","op":"block","id":"block-b","ip":"203.0.113.10","tenant":"tenant-a","generation":2,"first":40000,"last":40001,"at":36,"expires":300}},
+ {"subsystem":"session","payload":{"event_id":"x5","op":"open","id":"mapping-b","block":"block-b","tenant":"tenant-a","inside_ip":"10.0.0.8","inside_port":5001,"outside_ip":"203.0.113.10","outside_port":40000,"dest_ip":"198.51.100.9","dest_port":443,"protocol":"tcp","at":37,"expires":100}},
+ {"subsystem":"handoff","payload":{"event_id":"x6","op":"complete","plan":"plan-a"}}
+]

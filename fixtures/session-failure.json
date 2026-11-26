@@ -1,0 +1,4 @@
+[
+ {"event_id":"sf1","op":"state","id":"late-fin-a","mapping":"mapping-a","generation":1,"kind":"FIN","sequence":2,"at":50},
+ {"event_id":"sf2","op":"open","id":"duplicate-mapping","block":"block-b","tenant":"tenant-a","inside_ip":"10.0.0.9","inside_port":5002,"outside_ip":"203.0.113.10","outside_port":40000,"dest_ip":"198.51.100.10","dest_port":443,"protocol":"tcp","at":51,"expires":100}
+]

@@ -1,0 +1,4 @@
+[
+ {"event_id":"hf1","op":"promote","plan":"plan-a","at":52},
+ {"event_id":"hf2","op":"complete","plan":"plan-a"}
+]
