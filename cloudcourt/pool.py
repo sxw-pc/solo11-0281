@@ -10,10 +10,8 @@ def handle(db,x):
     op=x['op']
     if op=='gateway':
         old=one(db,'SELECT * FROM egress_ips WHERE ip=?',(x['ip'],))
-        if x['generation']<=0 or old and x['generation']<=old['generation']:return {'decision':'stale_gateway'}
-        if old and one(db,"SELECT 1 FROM port_blocks WHERE ip=? AND status IN ('guaranteed','loaned','draining')",(x['ip'],)):
-            return {'decision':'gateway_has_allocations'}
-        db.execute('INSERT INTO egress_ips VALUES(?,?,?,?) ON CONFLICT(ip) DO UPDATE SET gateway=excluded.gateway,generation=excluded.generation,status=excluded.status',(x['ip'],x['gateway'],x['generation'],'active'))
+        if x['generation']<=0 or old:return {'decision':'gateway_requires_handoff' if old else 'stale_gateway'}
+        db.execute('INSERT INTO egress_ips VALUES(?,?,?,?)',(x['ip'],x['gateway'],x['generation'],'active'))
         return {'decision':'gateway_active'}
     if op=='guarantee':
         ip=one(db,'SELECT * FROM egress_ips WHERE ip=?',(x['ip'],))

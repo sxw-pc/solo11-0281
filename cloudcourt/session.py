@@ -4,6 +4,7 @@ SCHEMA='''
 CREATE TABLE IF NOT EXISTS nat_mappings(id TEXT PRIMARY KEY,block TEXT,tenant TEXT,gateway TEXT,generation INTEGER,inside_ip TEXT,inside_port INTEGER,outside_ip TEXT,outside_port INTEGER,dest_ip TEXT,dest_port INTEGER,protocol TEXT,status TEXT,opened_at INTEGER,expires INTEGER,last_seq INTEGER);
 CREATE TABLE IF NOT EXISTS connection_states(id TEXT PRIMARY KEY,mapping TEXT,kind TEXT,at INTEGER,sequence INTEGER,status TEXT);
 CREATE TABLE IF NOT EXISTS flow_receipts(id TEXT PRIMARY KEY,mapping TEXT,at INTEGER,bytes INTEGER,status TEXT);
+CREATE TABLE IF NOT EXISTS mapping_conflicts(id TEXT PRIMARY KEY,existing_mapping TEXT,claimed_block TEXT,tenant TEXT,outside_ip TEXT,outside_port INTEGER,protocol TEXT,status TEXT);
 '''
 def run(db,x):return act(db,'session',x,handle)
 def handle(db,x):
@@ -12,7 +13,10 @@ def handle(db,x):
         block=one(db,'SELECT * FROM port_blocks WHERE id=?',(x['block'],))
         ip=one(db,'SELECT * FROM egress_ips WHERE ip=?',(block['ip'],)) if block else None
         conflict=one(db,"SELECT * FROM nat_mappings WHERE outside_ip=? AND outside_port=? AND protocol=? AND status IN ('active','fin_wait')",(x['outside_ip'],x['outside_port'],x['protocol']))
-        if not block or not ip or block['status'] not in ('guaranteed','loaned') or block['tenant']!=x['tenant'] or block['generation']!=ip['generation'] or block['ip']!=x['outside_ip'] or ip['status']!='active' or not block['first_port']<=x['outside_port']<=block['last_port'] or not x['at']<block['expires'] or x['expires']<=x['at'] or conflict:
+        if conflict:
+            db.execute('INSERT INTO mapping_conflicts VALUES(?,?,?,?,?,?,?,?)',(x['id'],conflict['id'],x['block'],x['tenant'],x['outside_ip'],x['outside_port'],x['protocol'],'isolated'))
+            return {'decision':'mapping_denied','conflict':conflict['id']}
+        if not block or not ip or block['status'] not in ('guaranteed','loaned') or block['tenant']!=x['tenant'] or block['generation']!=ip['generation'] or block['ip']!=x['outside_ip'] or ip['status']!='active' or not block['first_port']<=x['outside_port']<=block['last_port'] or not x['at']<block['expires'] or x['expires']<=x['at']:
             return {'decision':'mapping_denied'}
         db.execute('INSERT INTO nat_mappings VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(x['id'],block['id'],x['tenant'],ip['gateway'],ip['generation'],x['inside_ip'],x['inside_port'],x['outside_ip'],x['outside_port'],x['dest_ip'],x['dest_port'],x['protocol'],'active',x['at'],x['expires'],0))
         return {'decision':'mapping_active','outside_port':x['outside_port']}

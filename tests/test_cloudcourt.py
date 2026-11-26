@@ -23,6 +23,7 @@ class NatTests(unittest.TestCase):
         self.fixture('pool-normal');self.fixture('session-normal')
         x=dict(event_id='duplicate-port',op='open',id='mapping-x',block='block-a',tenant='tenant-a',inside_ip='10.0.0.8',inside_port=5010,outside_ip='203.0.113.10',outside_port=40000,dest_ip='198.51.100.10',dest_port=443,protocol='tcp',at=12,expires=100)
         self.assertEqual(self.act('session',x)['decision'],'mapping_denied')
+        self.assertEqual(one(self.db,"SELECT existing_mapping,status FROM mapping_conflicts WHERE id='mapping-x'")['status'],'isolated')
         self.assertEqual(self.act('session',dict(x,event_id='wrong-tenant',tenant='tenant-b',outside_port=40001))['decision'],'mapping_denied')
     def test_fence_and_target_receipt_are_separate(self):
         self.fixture('pool-normal');self.fixture('session-normal')
@@ -30,6 +31,15 @@ class NatTests(unittest.TestCase):
         self.assertEqual(self.act('handoff',{'event_id':'too-early','op':'promote','plan':'plan-a','at':21})['decision'],'promote_denied')
         self.assertEqual(self.act('handoff',{'event_id':'ready','op':'receipt','id':'ready','plan':'plan-a','kind':'target_ready','gateway':'edge-b','at':22})['decision'],'target_ready')
         self.assertEqual(self.act('handoff',{'event_id':'still-no-fence','op':'promote','plan':'plan-a','at':23})['decision'],'promote_denied')
+    def test_pool_gateway_cannot_bypass_handoff_after_old_port_release(self):
+        self.fixture('pool-normal');self.fixture('session-normal')
+        self.act('handoff',{'event_id':'h1','op':'plan','id':'plan-a','ip':'203.0.113.10','old_gateway':'edge-a','new_gateway':'edge-b','generation':1,'at':20})
+        self.act('handoff',{'event_id':'h2','op':'fence','id':'fence-a','plan':'plan-a','gateway':'edge-a','receipt':'edge-a-fence-20','at':21})
+        self.act('session',{'event_id':'fin','op':'state','id':'fin','mapping':'mapping-a','generation':1,'kind':'FIN','sequence':1,'at':22})
+        self.act('session',{'event_id':'finish','op':'finish','mapping':'mapping-a','at':27,'wait':5})
+        self.assertEqual(self.act('pool',{'event_id':'release','op':'release','block':'block-a'})['decision'],'block_released')
+        self.assertEqual(self.act('pool',{'event_id':'bypass','op':'gateway','ip':'203.0.113.10','gateway':'edge-b','generation':2})['decision'],'gateway_requires_handoff')
+        self.assertEqual(one(self.db,"SELECT generation FROM egress_ips WHERE ip='203.0.113.10'")['generation'],1)
     def test_old_session_blocks_same_port_on_new_gateway(self):
         self.start()
         self.assertEqual(self.act('pool',{'event_id':'release-early','op':'release','block':'block-a'})['decision'],'release_denied')
