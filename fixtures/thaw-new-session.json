@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "target-map",
+    "id": "target-map",
+    "op": "open",
+    "block": "target-block",
+    "tenant": "blue",
+    "inside_ip": "10.0.0.76",
+    "inside_port": 11001,
+    "outside_ip": "203.0.113.65",
+    "outside_port": 45003,
+    "dest_ip": "198.51.100.9",
+    "dest_port": 443,
+    "protocol": "tcp",
+    "at": 19,
+    "expires": 45
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "event_id": "thaw",
+    "op": "restore-snapshot",
+    "plan": "plan",
+    "at": 16
+  }
+]

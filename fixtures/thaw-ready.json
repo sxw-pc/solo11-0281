@@ -1,0 +1,11 @@
+[
+  {
+    "event_id": "ready",
+    "id": "ready",
+    "op": "receipt",
+    "plan": "plan",
+    "kind": "target_ready",
+    "gateway": "target",
+    "at": 12
+  }
+]

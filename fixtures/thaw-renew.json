@@ -1,0 +1,10 @@
+[
+  {
+    "event_id": "renew17",
+    "op": "renew",
+    "mapping": "stable-map",
+    "at": 17,
+    "max_idle": 15,
+    "expires": 65
+  }
+]

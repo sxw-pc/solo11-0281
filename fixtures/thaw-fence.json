@@ -1,0 +1,11 @@
+[
+  {
+    "event_id": "fence",
+    "id": "fence",
+    "op": "inventory-fence",
+    "gateway": "source",
+    "plan": "plan",
+    "at": 9,
+    "receipt": "fence-confirmed"
+  }
+]

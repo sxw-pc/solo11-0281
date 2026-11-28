@@ -1,0 +1,13 @@
+[
+  {
+    "event_id": "old-area",
+    "op": "spare",
+    "ip": "203.0.113.65",
+    "id": "new-spare",
+    "generation": 1,
+    "first": 45001,
+    "last": 45001,
+    "at": 18,
+    "expires": 70
+  }
+]

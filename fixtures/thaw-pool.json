@@ -1,0 +1,68 @@
+[
+  {
+    "event_id": "g1",
+    "op": "gateway",
+    "ip": "203.0.113.65",
+    "gateway": "source",
+    "generation": 1
+  },
+  {
+    "event_id": "quota",
+    "op": "guarantee",
+    "ip": "203.0.113.65",
+    "id": "quota",
+    "tenant": "blue",
+    "ports": 2,
+    "at": 0
+  },
+  {
+    "event_id": "st",
+    "op": "block",
+    "ip": "203.0.113.65",
+    "id": "stable",
+    "tenant": "blue",
+    "generation": 1,
+    "first": 45000,
+    "last": 45000,
+    "at": 1,
+    "expires": 70
+  },
+  {
+    "event_id": "s1",
+    "op": "spare",
+    "ip": "203.0.113.65",
+    "id": "returned",
+    "generation": 1,
+    "first": 45001,
+    "last": 45001,
+    "at": 1,
+    "expires": 70
+  },
+  {
+    "event_id": "s2",
+    "op": "spare",
+    "ip": "203.0.113.65",
+    "id": "expired",
+    "generation": 1,
+    "first": 45002,
+    "last": 45002,
+    "at": 1,
+    "expires": 70
+  },
+  {
+    "event_id": "loan1",
+    "op": "loan",
+    "block": "returned",
+    "borrower": "loan-blue",
+    "at": 2,
+    "expires": 50
+  },
+  {
+    "event_id": "loan2",
+    "op": "loan",
+    "block": "expired",
+    "borrower": "loan-blue",
+    "at": 2,
+    "expires": 15
+  }
+]

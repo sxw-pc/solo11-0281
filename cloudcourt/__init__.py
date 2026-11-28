@@ -1,2 +1,2 @@
-from . import pool, session, handoff
-MODULES={'pool':pool,'session':session,'handoff':handoff}
+from . import pool, session, handoff, thaw
+MODULES={'pool':pool,'session':session,'handoff':handoff,'thaw':thaw}

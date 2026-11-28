@@ -1,0 +1,14 @@
+[
+  {
+    "event_id": "target-block",
+    "op": "block",
+    "ip": "203.0.113.65",
+    "id": "target-block",
+    "tenant": "blue",
+    "generation": 2,
+    "first": 45003,
+    "last": 45003,
+    "at": 18,
+    "expires": 75
+  }
+]

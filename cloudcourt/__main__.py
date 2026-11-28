@@ -16,7 +16,7 @@ def main():
         if args.command=='report':result=many(db,'SELECT * FROM events ORDER BY seq')
         elif args.command=='demo':
             result=[]
-            for index,name in enumerate(MODULES):
+            for index,name in enumerate(('pool', 'session', 'handoff')):
                 path=Path('fixtures')/f'{name}-normal.json'
                 commands=json.loads(path.read_text(encoding='utf-8'))
                 result.append({'fixture':str(path),'results':[MODULES[name].run(db,x) for x in commands]})
@@ -24,7 +24,7 @@ def main():
                 if index==2 and path.exists():
                     commands=json.loads(path.read_text(encoding='utf-8'))
                     result.append({'fixture':str(path),'results':[MODULES[x['subsystem']].run(db,x['payload']) for x in commands]})
-            for name in MODULES:
+            for name in ('pool', 'session', 'handoff'):
                 path=Path('fixtures')/f'{name}-failure.json'
                 commands=json.loads(path.read_text(encoding='utf-8'))
                 result.append({'fixture':str(path),'results':[MODULES[name].run(db,x) for x in commands]})

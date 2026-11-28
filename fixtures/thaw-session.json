@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "stable-map",
+    "id": "stable-map",
+    "op": "open",
+    "block": "stable",
+    "tenant": "blue",
+    "inside_ip": "10.0.0.76",
+    "inside_port": 11000,
+    "outside_ip": "203.0.113.65",
+    "outside_port": 45000,
+    "dest_ip": "198.51.100.9",
+    "dest_port": 443,
+    "protocol": "tcp",
+    "at": 3,
+    "expires": 40
+  },
+  {
+    "event_id": "stable-flow",
+    "id": "stable-flow",
+    "op": "flow",
+    "mapping": "stable-map",
+    "at": 7,
+    "bytes": 10
+  }
+]
