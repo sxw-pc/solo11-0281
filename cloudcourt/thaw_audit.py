@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1] / "fixtures"
 COMMON = (("pool", "pool"), ("session", "session"), ("handoff", "plan"), ("thaw", "fence"),
           ("pool", "released"), ("handoff", "ready"))
 CASES = {
-    "restore": (("thaw", "manual"), ("session", "renew"), ("pool", "old-probe"), ("handoff", "late-target")),
+    "restore": (("thaw", "manual"), ("session", "renew"), ("pool", "old-probe"), ("session", "loan-probes"), ("handoff", "late-target")),
     "continue": (("handoff", "forward"), ("session", "renew"), ("pool", "new-target"), ("session", "new-session")),
     "snapshot": (("thaw", "snapshot"), ("session", "renew"), ("pool", "old-probe")),
     "reapply": (("thaw", "reapply"), ("session", "renew")),
@@ -37,9 +37,11 @@ def audit(folder):
     folder.mkdir()
     cases = {name: run_case(folder / f"{name}.sqlite", stages) for name, stages in CASES.items()}
     restore, forward, snapshot, reapply, moved = (cases[name]["trace"] for name in CASES)
-    assert restore["manual"][0]["blocks"] == {"expired": "draining", "returned": "released", "stable": "guaranteed"}
+    assert restore["manual"][0]["blocks"] == {"expired": "draining", "returned": "released", "stable": "guaranteed", "retained": "loaned"}
     assert restore["renew"] == [{"decision": "mapping_renewed"}]
     assert restore["old-probe"] == [{"decision": "spare_reserved"}]
+    assert restore["loan-probes"] == [{"decision": "mapping_active", "outside_port": 45004},
+                                      {"decision": "mapping_denied"}]
     assert restore["late-target"] == [{"decision": "promote_denied"}]
     assert forward["forward"] == [{"decision": "new_gateway_active", "generation": 2}]
     assert forward["renew"] == [{"decision": "renew_denied"}]

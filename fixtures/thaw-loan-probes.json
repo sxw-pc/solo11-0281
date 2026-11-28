@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "borrower-retained",
+    "id": "borrower-retained",
+    "op": "open",
+    "block": "retained",
+    "tenant": "loan-blue",
+    "inside_ip": "10.0.0.76",
+    "inside_port": 11002,
+    "outside_ip": "203.0.113.65",
+    "outside_port": 45004,
+    "dest_ip": "198.51.100.9",
+    "dest_port": 443,
+    "protocol": "tcp",
+    "at": 18,
+    "expires": 30
+  },
+  {
+    "event_id": "borrower-expired",
+    "id": "borrower-expired",
+    "op": "open",
+    "block": "expired",
+    "tenant": "loan-blue",
+    "inside_ip": "10.0.0.76",
+    "inside_port": 11002,
+    "outside_ip": "203.0.113.65",
+    "outside_port": 45002,
+    "dest_ip": "198.51.100.9",
+    "dest_port": 443,
+    "protocol": "tcp",
+    "at": 18,
+    "expires": 30
+  }
+]

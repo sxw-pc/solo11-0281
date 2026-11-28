@@ -64,5 +64,24 @@
     "borrower": "loan-blue",
     "at": 2,
     "expires": 15
+  },
+  {
+    "event_id": "retained-spare",
+    "op": "spare",
+    "ip": "203.0.113.65",
+    "id": "retained",
+    "generation": 1,
+    "first": 45004,
+    "last": 45004,
+    "at": 1,
+    "expires": 70
+  },
+  {
+    "event_id": "retained-loan",
+    "op": "loan",
+    "block": "retained",
+    "borrower": "loan-blue",
+    "at": 2,
+    "expires": 50
   }
 ]
