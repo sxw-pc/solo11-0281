@@ -11,3 +11,5 @@ python -m unittest discover -s tests -v
 ```
 
 三个独立入口为 `pool`、`session`、`handoff`，各有 normal/failure JSON fixture。例如 `python -m cloudcourt pool --db state.sqlite --fixture fixtures/pool-normal.json`。`fixtures/path.json` 演示围栏、排水、释放和新网关同端口复用。事件 ID 重试幂等、异内容拒绝；SQLite IMMEDIATE 事务防止部分写入。`report` 可以查看持久化事件与裁决。
+
+`python -m cloudcourt thaw --db state.sqlite --fixture fixtures/thaw-auto.json` 用 `op:"restore"` 从已落库的围栏清单和实时块状态自动推导恢复方案，无需手填 `block_status`：已归还的块保持 `released`，未到期的原块按围栏前合同类型恢复，已到期的借块保持 `draining`。撤销与原 plan 的提升权在同一事务内收回。`python -B -m cloudcourt.thaw_audit --output thaw-runs` 在隔离库中对比自动恢复、手填撤销、继续更换与各类反证。
